@@ -163,7 +163,12 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  // récupérer la dernière description en français
+  let description = descriptions.findLast((description) => description.language === 'fr');
+
+  // remplacer les retours à la ligne et les sauts de page par des espaces
+  // supprimer les espaces au début et à la fin de la chaîne
+  return description ? description.flavor_text.replace(/\s+/g, ' ').trim() : '';
 }
 
 /**
