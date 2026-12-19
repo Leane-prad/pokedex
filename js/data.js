@@ -63,7 +63,11 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+// trouver le nom du pokemon en français
+const FrenchName = names.find( name => name.language === 'fr');
+
+// si le nom existe, le retourner, sinon retourner une chaine vide
+return FrenchName ? FrenchName.name : ''; 
 }
 
 /**
