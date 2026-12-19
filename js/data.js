@@ -266,7 +266,14 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @returns {{key: string, label: string, value: number}[]}
  */
 function getStats(rawStats) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  // retourner un tableau d'objets avec la clée stat, le libellé français et la valeur de la statistique
+  return rawStats.map(rawStat => {
+    return {
+      key: rawStat.stat,
+      label: STAT_LABELS[rawStat.stat],
+      value: rawStat.base_stat
+    };
+  });
 }
 
 /**
