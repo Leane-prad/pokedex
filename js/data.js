@@ -113,7 +113,9 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // diviser la taille en décimètres par 10 pour obtenir la taille en mètres
+  // écrire le nombre à la française
+  return (decimeters / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + ' m';
 }
 
 /**
@@ -131,7 +133,9 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // diviser le poids en hectogrammes par 10 pour obtenir le poids en kilos
+  // écrire le nombre à la française
+  return (hectograms / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + ' kg';
 }
 
 /**
