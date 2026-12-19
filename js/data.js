@@ -195,8 +195,17 @@ function getDescription(descriptions) {
  * @returns {{key: string, label: string}[]}
  */
 function getTypes(rawTypes, typesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  // retourner un tableau d'objets avec la clée type et le type du pokemon en français pour l'affichage
+  return rawTypes.map(rawType => {
+    const type = typesList.find(type => type.name === rawType.type);
+
+    return {
+      key: rawType.type,
+      label: type ? type.names.fr : ''
+    };
+  });
 }
+
 
 /**
  * ★★ getAbilities : les noms français des capacités du Pokémon.
@@ -223,7 +232,11 @@ function getTypes(rawTypes, typesList) {
  * @returns {string[]}
  */
 function getAbilities(rawAbilities, abilitiesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  // retourner un tableau avec les noms français des capacités du pokemon
+  return rawAbilities.map(rawAbility => {
+    const ability = abilitiesList.find(ability => ability.name === rawAbility.ability);
+    return ability ? ability.names.fr : '';
+  });
 }
 
 /**
