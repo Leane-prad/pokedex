@@ -308,19 +308,18 @@ function getStats(rawStats) {
  * @returns {Pokemon}
  */
 function toPokemon(rawPokemon, typesList, abilitiesList) {
-  // TODO ★★ À toi de jouer : remplace chaque valeur vide par l'appel d'une de tes fonctions.
-  // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
+  // retourner un objet avec les champs du pokemon propre
   return {
     id: rawPokemon.id,
-    number: '', // TODO formatNumber
-    name: '', // TODO getFrenchName
-    types: [], // TODO getTypes
-    height: '', // TODO formatHeight
-    weight: '', // TODO formatWeight
-    abilities: [], // TODO getAbilities
-    description: '', // TODO getDescription
-    image: '', // TODO getImage
-    stats: [], // TODO getStats
+    number: formatNumber(rawPokemon.id),
+    name: getFrenchName(rawPokemon.names),
+    types: getTypes(rawPokemon.types, typesList),
+    height: formatHeight(rawPokemon.height),
+    weight: formatWeight(rawPokemon.weight),
+    abilities: getAbilities(rawPokemon.abilities, abilitiesList),
+    description: getDescription(rawPokemon.flavor_text_entries),
+    image: getImage(rawPokemon.sprites),
+    stats: getStats(rawPokemon.stats),
   };
 }
 
@@ -347,7 +346,16 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  * @returns {Promise<any>}
  */
 async function fetchJson(fileName) {
-  // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
+  // récupérer l'adresse complète du fichier
+  const response = await fetch(DATA_URL + fileName);
+
+  // si le serveur renvoit 404 ou 500, lancer une erreur avec le nom du fichier
+  if (!response.ok) {
+    throw new Error(`Erreur lors du chargement de ${fileName}`);
+  }
+
+  // retourner le contenu du fichier, déjà converti depuis le JSON
+  return await response.json();
 }
 
 /**
@@ -369,8 +377,17 @@ async function fetchJson(fileName) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
-  return [];
+  try {
+    // charger les trois fichiers avec fetchJson
+    const [rawPokemons, typesList, abilitiesList] = await Promise.all([
+      fetchJson('pokemons.json'),
+      fetchJson('types.json'),
+      fetchJson('abilities.json')
+    ]);
+    // transformer chaque Pokémon brut en objet Pokémon propre
+    return rawPokemons.map(rawPokemon => toPokemon(rawPokemon, typesList, abilitiesList));
+  } catch {
+  }
 }
 
 /**
