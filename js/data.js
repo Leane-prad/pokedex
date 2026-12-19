@@ -39,8 +39,8 @@ const STAT_LABELS = {
  * @returns {string}
  */
 function formatNumber(id) {
-// transformer l'id en chaine
-// ajouter des zéros à gauche pour que la chaine fasse 3 caractères
+  // transformer l'id en chaine
+  // ajouter des zéros à gauche pour que la chaine fasse 3 caractères
   return String(id).padStart(3, '0');
 }
 
@@ -63,11 +63,11 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-// trouver le nom du pokemon en français
-const FrenchName = names.find( name => name.language === 'fr');
+  // trouver le nom du pokemon en français
+  const FrenchName = names.find(name => name.language === 'fr');
 
-// si le nom existe, le retourner, sinon retourner une chaine vide
-return FrenchName ? FrenchName.name : ''; 
+  // si le nom existe, le retourner, sinon retourner une chaine vide
+  return FrenchName ? FrenchName.name : '';
 }
 
 /**
@@ -92,7 +92,8 @@ return FrenchName ? FrenchName.name : '';
  * @returns {string}
  */
 function getImage(sprites) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  // accéder à l'image officielle du pokemon
+  return sprites.other['official-artwork'].front_default;
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
