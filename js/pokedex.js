@@ -79,6 +79,8 @@ function createCard(pokemon) {
   button.type = 'button';
   button.className = 'card';
   button.dataset.id = pokemon.id;
+  // marquer le bouton si le pokemon est dans l'équipe
+  button.classList.toggle('card-in-team', isInTeam(pokemon.id));
 
   // création de l'élément <li>
   const li = document.createElement('li');
