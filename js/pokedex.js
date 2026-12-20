@@ -208,8 +208,46 @@ function refreshList() {
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
 function setupList() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
-  // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
+  // mettre à jour la liste quand l'utilisateur tape dans le champ de recherche
+  searchInput.addEventListener('input', () => {
+    criteria.query = searchInput.value;
+    refreshList();
+  });
+
+  // changer le critère de tri quand l'utilisateur clique sur le bouton
+  sortButton.addEventListener('click', () => {
+    if (criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro');
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
+    refreshList();
+  });
+
+  // ouvrir la fiche quand l'utilisateur clique sur une carte 
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (card) {
+      const id = parseInt(card.dataset.id, 10);
+      showDetail(id);
+    }
+  });
+  // afficher le pokémon précédent au clic sur la flèche 
+  document.querySelector('#detail-prev').addEventListener('click', () => {
+    if (currentPokemon && currentPokemon.id > 1) {
+      showDetail(currentPokemon.id - 1);
+    }
+  });
+  // afficher le pokémon suivant au clic sur la flèche
+  document.querySelector('#detail-next').addEventListener('click', () => {
+    if (currentPokemon && currentPokemon.id < allPokemons.length) {
+      showDetail(currentPokemon.id + 1);
+    }
+  });
 }
 
 /**
@@ -290,8 +328,32 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
-  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+  // remplir la fiche avec les données du Pokémon
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+  document.querySelector('#detail-image').src = pokemon.image;
+  document.querySelector('#detail-image').alt = pokemon.name;
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-description').textContent = pokemon.description;
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
+
+  // vider les listes pour ne pas garder les anciennes données
+  document.querySelector('#detail-types').replaceChildren();
+  document.querySelector('#detail-stats').replaceChildren();
+
+  // remplir les listes avec les nouvelles données
+  for (const type of pokemon.types) {
+    document.querySelector('#detail-types').append(createTypePill(type));
+  }
+  for (const stat of pokemon.stats) {
+    document.querySelector('#detail-stats').append(createStatRow(stat));
+  }
+
+  // désactiver les flèches si on est sur le premier ou le dernier Pokémon
+  document.querySelector('#detail-prev').disabled = (pokemon.id === 1);
+  document.querySelector('#detail-next').disabled = (pokemon.id === allPokemons.length);
 
   // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
   updateTeamButton(pokemon);
