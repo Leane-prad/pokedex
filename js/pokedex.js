@@ -122,7 +122,6 @@ function renderList(pokemons) {
   } else {
     listStatus.textContent = "";
   }
-
 }
 
 /**
@@ -152,8 +151,36 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+  // normaliser ce que l'utilisateur a tapé
+  const normalizedQuery = normalize(criteria.query.trim());
+
+  let pokemonsSearch;
+  // si il n'a rien tapé, garder tous les Pokémon 
+  if (normalizedQuery === '') {
+    pokemonsSearch = allPokemons;
+    // sinon, ne garder que ceux dont le nom contient la recherche 
+  } else {
+    pokemonsSearch = allPokemons.filter((pokemon) => {
+      // recherche sur le nom
+      const nameSearch = normalize(pokemon.name).includes(normalizedQuery);
+      // recherche sur le numéro : on enlève le #, on complète à 3 chiffres avec des 0
+      const numberSearch = pokemon.number.includes(normalizedQuery.replace(/^#/, '').padStart(3, '0'));
+      return nameSearch || numberSearch;
+    }
+    );
+  }
+  // faire une copie de la liste pour ne pas changer l'ordre de allPokemons;
+  searchSorted = pokemonsSearch.slice();
+
+  // trier la copie selon le critère choisi
+  if (criteria.sort === "number") {
+    // tri par numéro
+    searchSorted.sort((a, b) => a.id - b.id);
+  } else if (criteria.sort === "name") {
+    // tri par nom
+    searchSorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  }
+  return searchSorted;
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
