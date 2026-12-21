@@ -9,7 +9,6 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
-// démarrer la session
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -17,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 $action = $_POST['action'] ?? '';
+// filter_var : le nombre entier, ou false (donc 0) pour "abc", "1 OR 1=1"…
 $id = (int) filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
 if ($action === 'add') {

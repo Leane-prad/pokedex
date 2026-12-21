@@ -96,11 +96,8 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // requête pour récupérer toutes les lignes de la table pokemon, triées par id
-    $sql = 'SELECT * FROM pokemon ORDER BY id';
-
-    // parcourir les données des pokemons et fabriquer son pokemon propre
-    foreach ($db->query($sql) as $row) {
+    // Une ligne par Pokémon, transformée en Pokémon propre avec ses types et ses capacités.
+    foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
         $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
     }
     return $pokemons;
@@ -119,13 +116,10 @@ function findAllPokemons(PDO $db): array
 function findTypesById(PDO $db): array
 {
     $typesById = [];
-    // requête pour récupérer les types du pokemon
     $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
             FROM pokemon_type pt
             JOIN type t ON t.type_key = pt.type_key
             ORDER BY pt.pokemon_id, pt.slot';
-
-    // retourner le type de chaque
     foreach ($db->query($sql) as $row) {
         $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
     }
@@ -145,15 +139,13 @@ function findTypesById(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // préparer la requête qui sélection un pokemon par son id
+    // Une requête préparée : l'id vient de l'utilisateur, il ne va jamais dans le texte du SQL.
     $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
     $statement->execute(['id' => $id]);
     $row = $statement->fetch();
-
-    // si pas de pokemon avec cet id on retourne null
     if ($row === false) {
         return null;
     }
-    // sinon on retourne le pokémon propre
+    // Simple plutôt qu'optimal : les types et les capacités de tous les Pokémon, puis on garde les siens.
     return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }

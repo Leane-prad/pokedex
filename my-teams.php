@@ -6,8 +6,7 @@ require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
-//   Une requête qui donne une ligne par membre d'équipe, l'équipe la plus récente en premier, les membres dans leur ordre,
-//   avec ces colonnes : id, name, created_at (de l'équipe), pokemon_id et pokemon_name.
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
@@ -17,9 +16,9 @@ $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon
 // Fourni : une ligne par membre, regroupées par équipe.
 $teams = [];
 foreach (getDb()->query($sql) as $row) {
-  $teams[$row['id']]['name'] = $row['name'];
-  $teams[$row['id']]['created_at'] = $row['created_at'];
-  $teams[$row['id']]['members'][] = ['id' => $row['pokemon_id'], 'name' => $row['pokemon_name']];
+    $teams[$row['id']]['name'] = $row['name'];
+    $teams[$row['id']]['created_at'] = $row['created_at'];
+    $teams[$row['id']]['members'][] = ['id' => $row['pokemon_id'], 'name' => $row['pokemon_name']];
 }
 
 require __DIR__ . '/partials/header.php';
