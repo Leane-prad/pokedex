@@ -10,7 +10,7 @@ require __DIR__ . '/../src/pokemon.php';
 $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
 
 // si l'id est invalide, afficher une erreur 400 
-if ($id === false){
+if ($id === false) {
     sendJson(['error' => 'Identifiant manquant ou invalide.'], 400);
 }
 
@@ -18,8 +18,8 @@ if ($id === false){
 $pokemon = findPokemon(getDb(), $id);
 
 // si pas de pokemon trouvé , afficher une erreur 404
-if ($pokemon === null){
-sendJson(['error' => 'Pokémon introuvable.'], 404);
+if ($pokemon === null) {
+    sendJson(['error' => 'Pokémon introuvable.'], 404);
 }
 
 // sinon on retourne le pokémon

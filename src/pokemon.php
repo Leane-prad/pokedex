@@ -101,7 +101,7 @@ function findAllPokemons(PDO $db): array
 
     // parcourir les données des pokemons et fabriquer son pokemon propre
     foreach ($db->query($sql) as $row) {
-        $pokemons[] = toPokemon($row,$typesById[$row['id']] ?? [],$abilitiesById[$row['id']] ?? []);
+        $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
     }
     return $pokemons;
 }
@@ -124,9 +124,9 @@ function findTypesById(PDO $db): array
             FROM pokemon_type pt
             JOIN type t ON t.type_key = pt.type_key
             ORDER BY pt.pokemon_id, pt.slot';
-    
+
     // retourner le type de chaque
-    foreach($db->query($sql) as $row){
+    foreach ($db->query($sql) as $row) {
         $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
     }
     return $typesById;
@@ -145,15 +145,15 @@ function findTypesById(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-// préparer la requête qui sélection un pokemon par son id
-$statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
-$statement->execute(['id' => $id]);
-$row = $statement->fetch();
+    // préparer la requête qui sélection un pokemon par son id
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
 
-// si pas de pokemon avec cet id on retourne null
-if ($row === false) {
+    // si pas de pokemon avec cet id on retourne null
+    if ($row === false) {
         return null;
     }
-// sinon on retourne le pokémon propre
-return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
+    // sinon on retourne le pokémon propre
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
